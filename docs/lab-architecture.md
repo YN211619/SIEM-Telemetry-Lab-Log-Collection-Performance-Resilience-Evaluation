@@ -186,4 +186,4 @@ This document intentionally describes only the academic test environment and the
 
 ## Source within the Bachelor thesis
 
-This document is based on the thesis sections covering the lab schematic and measurement scripts (Chapter 2), the experimental method (Chapter 4), and the practical lab infrastructure, collector configurations, and test scenarios (Chapter 5, Sections 5.1–5.3). It is a public-facing summary and does not reproduce the original thesis configuration files.
+This document is based on the thesis sections covering the lab schematic and measurement scripts, the experimental method, and the practical lab infrastructure, collector configurations, and test scenarios. It is a public-facing summary and does not reproduce the original thesis configuration files.
