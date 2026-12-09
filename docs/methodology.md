@@ -130,3 +130,11 @@ The thesis describes the monitoring and workload-generation scripts and the CSV-
 
 Until those original artifacts are added and checked, this repository document describes the method as reported in the thesis; it does not claim that the complete experiment can already be reproduced from the repository alone. No replacement scripts, synthetic measurements, or reconstructed raw datasets are presented as original experimental artifacts.
 
+## 8. Source
+
+This methodology is based on the Bachelor thesis, particularly:
+
+- Vorgehensweise: experimental workflow and phase structure.
+- resource-monitoring scripts and metric collection.
+- qualitative audit and the three quantitative scenarios.
+
