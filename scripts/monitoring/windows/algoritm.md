@@ -38,4 +38,3 @@ flowchart TD
 - **CPU:** sum of `PercentProcessorTime` divided by the number of logical processors.
 - **Memory:** sum of `PrivateBytes` divided by 1,048,576 to express the value in MB.
 
-> **Source fidelity note:** This flowchart documents the apparent monitoring logic in the supplied script. The pasted PowerShell source contains transcription or formatting artefacts, so the flowchart should not be taken as proof that the pasted code is directly executable. The final `Out-File` line in the supplied text is not shown as part of the monitoring cycle because it appears separate from the measurement logic.
