@@ -2,11 +2,18 @@
 
 ## 1. Purpose
 
-This directory contains the configuration files used for the log-collection setups evaluated during the Bachelor thesis project.
+This directory contains transcriptions of the collector configuration files shown in the original academic lab screenshots supplied for this repository.
 
-The purpose is to make the technical implementation more transparent and allow readers to inspect how the tested collectors were configured.
+The files document four configurations evaluated during the Bachelor thesis:
 
-The files published here should correspond to the original academic lab configurations, except for explicitly documented changes required to remove sensitive information.
+- Splunk Universal Forwarder on Windows
+- NXLog Community Edition on Windows
+- rsyslog on Ubuntu Linux
+- systemd-journald collected through Splunk Universal Forwarder on Ubuntu Linux
+
+The files are provided as technical reference material. They are not production deployment templates.
+
+**Source and transcription note:** The files in this directory were transcribed from screenshots of the original configuration files. Whitespace was normalised for readability; configuration directives and values were retained as visible. The transcriptions have not been independently executed or syntax-validated. Where a screenshot does not show a complete configuration, this repository does not invent the missing content.
 
 ## 2. Directory Structure
 
@@ -15,85 +22,102 @@ configs/
 ├── README.md
 ├── windows/
 │   ├── splunk-universal-forwarder/
+│   │   ├── inputs.conf
+│   │   └── outputs.conf
 │   └── nxlog/
+│       └── nxlog.conf
 └── linux/
     ├── rsyslog/
+    │   ├── 30-clamav.conf
+    │   ├── 40-suricata.conf
+    │   └── 60-splunk.conf
     └── journald-splunk-uf/
+        ├── inputs.conf
+        └── outputs.conf
 ```
 
-### Windows
+## 3. Configuration Overview
 
-| Directory | Configuration |
+### Windows: Splunk Universal Forwarder
+
+`windows/splunk-universal-forwarder/inputs.conf` defines the Windows Event Log inputs and Suricata EVE JSON file monitoring shown in the supplied screenshot.
+
+`windows/splunk-universal-forwarder/outputs.conf` defines the Splunk TCP output group and the lab receiver `splunk-lab.local:9997`.
+
+### Windows: NXLog Community Edition
+
+`windows/nxlog/nxlog.conf` defines inputs for the Windows Security channel, the Windows Defender operational channel, and the Suricata EVE JSON file. It serialises events as JSON and forwards them to `splunk-lab.local` over TCP port `1514`.
+
+### Linux: rsyslog
+
+The following drop-in files are included:
+
+| File | Purpose shown in the configuration |
 |---|---|
-| `windows/splunk-universal-forwarder/` | Splunk Universal Forwarder configuration for Windows 11 Pro ARM64. |
-| `windows/nxlog/` | NXLog Community Edition configuration for Windows 11 Pro ARM64. |
+| `30-clamav.conf` | Routes `local6` messages to a local ClamAV log file and to the lab Splunk receiver. |
+| `40-suricata.conf` | Routes `local5` messages to a local Suricata log file and to the lab Splunk receiver. |
+| `60-splunk.conf` | Defines a custom Syslog template and forwards authentication messages to the lab Splunk receiver. |
 
-### Linux
+These are the three rsyslog files visible in the supplied screenshots. A complete system-wide rsyslog configuration is not included here.
 
-| Directory | Configuration |
-|---|---|
-| `linux/rsyslog/` | rsyslog configuration for Ubuntu 24.04 LTS ARM64. |
-| `linux/journald-splunk-uf/` | Splunk Universal Forwarder and relevant NIX configuration used to collect systemd journal events. |
+### Linux: systemd-journald via Splunk Universal Forwarder
 
-## 3. Evaluated Configurations
+`linux/journald-splunk-uf/inputs.conf` contains the journal inputs for security-related events, ClamAV, and Suricata. It also shows the disabled `/var/log/auth.log` monitor input.
 
-The thesis evaluated four log-collection configurations:
+The screenshot identifies this file as:
 
-1. **Splunk Universal Forwarder on Windows**  
-   Collects Windows Security Event Log events, Windows Defender operational events, and Suricata EVE JSON logs.
+`/opt/splunkforwarder/etc/apps/Splunk_TA_nix/local/inputs.conf`
 
-2. **NXLog Community Edition on Windows**  
-   Uses Windows Event Log collection and file monitoring, with JSON transformation for selected event sources.
+`linux/journald-splunk-uf/outputs.conf` defines forwarding to `splunk-lab.local:9997`. The screenshot identifies this file as:
 
-3. **rsyslog on Linux**  
-   Collects system authentication messages, ClamAV messages, and Suricata events using facility-based routing and a custom Syslog template.
+`/opt/splunkforwarder/etc/system/local/outputs.conf`
 
-4. **systemd-journald via Splunk Universal Forwarder on Linux**  
-   Collects journal data through the Splunk NIX add-on and forwards selected events to the Splunk receiver.
+## 4. Lab-Specific Values
 
-The configurations were tested in an academic virtual lab. They should not be interpreted as production deployment templates.
+The configurations contain values from the academic lab, including:
 
-## 4. Configuration Dependencies
+- Receiver hostname: `splunk-lab.local`
+- Windows host label: `win_pc1`
+- Linux host label: `lin_pc1`
+- Splunk Universal Forwarder receiving port: `9997`
+- NXLog TCP output port: `1514`
+- rsyslog TCP forwarding port: `514`
 
-The configuration files may depend on:
+These values describe the thesis lab and may need to be changed before reuse elsewhere. The host labels and receiver name should not be mistaken for production infrastructure.
 
-- The operating-system version and architecture.
-- The installed collector version.
-- Required add-ons or modules.
-- Local file paths and service names.
-- The network configuration of the academic lab.
-- The central Splunk receiver configuration.
+## 5. Review Before Reuse
 
-Check these dependencies before reusing any configuration in another environment.
+Before deploying any file in another environment:
 
-## 5. Security and Sanitisation
+1. Verify the installed collector and add-on versions.
+2. Review receiver hostnames, ports, indexes, sourcetypes, and host metadata.
+3. Confirm that referenced Windows channels, Linux services, facilities, and log paths exist.
+4. Review collection filters and disabled inputs.
+5. Test the configuration in a non-production environment and confirm that events arrive as expected.
 
-Before publishing configuration files, verify that they do not contain:
+The files have been transcribed from screenshots and are not represented as independently tested deployment packages.
 
-- Passwords or authentication tokens.
-- Private keys or confidential certificates.
-- Customer information or identifiable customer logs.
-- Non-public corporate network information.
-- Internal credentials or other secrets.
+## 6. Security and Publication Notes
 
-Academic lab identifiers may be retained where they belong to the isolated test environment and do not expose confidential production information.
+The supplied screenshots contain academic lab configuration values. Before adding further configuration files or logs, check for:
 
-Any change made for publication, including redaction or replacement of a sensitive value, should be documented clearly.
+- Passwords, tokens, API keys, or other credentials
+- Private keys or confidential certificates
+- Customer information or identifiable customer logs
+- Non-public corporate network information
+- Other secrets or sensitive operational data
 
-## 6. Reuse and Adaptation
-
-These files are intended as technical references for understanding the thesis implementation.
-
-They may require adaptation before use in another environment.
-
-In particular, review receiver addresses, ports, file paths, service names, input selections, and output settings before deploying a configuration.
-
-Do not assume that a configuration is production-ready simply because it worked in the academic lab.
+Do not publish secrets. If a value must be changed for publication, document that change so readers can distinguish the published version from the original lab configuration.
 
 ## 7. Scope and Transparency
 
-Only original configuration files that can be verified against the implementation described in the thesis have been presented as original test artefacts.
+These configurations document the collector setup used in an academic lab in the context of the Bachelor thesis project with CBER Sàrl-S.
 
-If a configuration has been modified since the thesis was completed, this modification will be documented and distinguished from the original test configuration.
+They do not constitute a production deployment guide, and their inclusion does not imply that every possible configuration file or dependency from the original lab is present in this directory.
 
-No reconstructed or provisional configurations should be presented as files used during the experiments.
+For the evaluation method, measured results, and limitations, see:
+
+- `docs/lab-architecture.md`
+- `docs/collector-configurations.md`
+- `docs/methodology.md`
+- `docs/limitations-and-future-work.md`
