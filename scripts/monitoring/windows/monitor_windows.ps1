@@ -60,6 +60,3 @@ $RamMB = [Math] ::Round SRamSum /1MB), 2)
 # 2-second interval as defined in the methodology
 
 Start-Sleep -Seconds 2
-
-Out-File -FilePath .\monitor_idle.ps1 -InputObject $Code -Encodeing UTF8 -Force
-
