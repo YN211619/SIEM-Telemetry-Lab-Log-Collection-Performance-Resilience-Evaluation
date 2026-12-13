@@ -68,11 +68,11 @@ The script filters process instances using the configured process name:
 
 It sums the `PercentProcessorTime` values of the matching instances and divides the result by the number of logical processors:
 
-\[
-CPU_{\text{normalised}} =
-\frac{\sum PercentProcessorTime}
-{NumberOfLogicalProcessors}
-\]
+$$
+CPU_{\text{utilisation}} =
+\frac{\sum \text{PercentProcessorTime}}
+{\text{Number of logical processors}}
+$$
 
 ### Memory measurement
 
@@ -80,9 +80,9 @@ The script reads the `PrivateBytes` property and sums the values of the matching
 
 The result is converted from bytes to the unit represented by the CSV field:
 
-\[
+$$
 Memory = \frac{PrivateBytes}{1,048,576}
-\]
+$$
 
 The thesis labels the resulting field `RAM_MB`. Strictly speaking, division by 1,048,576 produces a value in mebibytes (MiB), although the original CSV field name is retained.
 
@@ -115,9 +115,9 @@ The script reads the process Resident Set Size (RSS).
 
 RSS is reported in kilobytes and converted to megabytes using:
 
-\[
+$$
 RAM_{MB} = \frac{RSS_{KB}}{1024}
-\]
+$$
 
 The aggregated and formatted measurements are written to `linux_agent.csv`.
 
