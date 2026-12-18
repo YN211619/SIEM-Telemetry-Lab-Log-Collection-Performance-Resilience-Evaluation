@@ -13,20 +13,19 @@ This directory contains charts redrawn from the quantitative evaluation in the B
 ## Charts
 
 ### Scenario 1 — Idle baseline
-[idle-scenario](https://github.com/YN211619/SIEM-Telemetry-Lab-Log-Collection-Performance-Resilience-Evaluation/tree/main/assets/charts/idle-scenario)
 
-- [CPU — Windows](https://github.com/YN211619/SIEM-Telemetry-Lab-Log-Collection-Performance-Resilience-Evaluation/tree/main/assets/charts/idle-scenario/cpu-idle-windows.png) · [CPU — Linux](assets/charts/idle-scenario/cpu-idle-linux.png)
-- [Memory — Windows](assets/charts/idle-scenario/memory-idle-windows.png) · [Memory — Linux](assets/charts/idle-scenario/memory-idle-linux.png)
+- [CPU — Windows](https://github.com/YN211619/SIEM-Telemetry-Lab-Log-Collection-Performance-Resilience-Evaluation/tree/main/assets/charts/idle-scenario/cpu-idle-windows.png) · [CPU — Linux](https://github.com/YN211619/SIEM-Telemetry-Lab-Log-Collection-Performance-Resilience-Evaluation/tree/main/assets/charts/idle-scenario/cpu-idle-linux.png)
+- [Memory — Windows](https://github.com/YN211619/SIEM-Telemetry-Lab-Log-Collection-Performance-Resilience-Evaluation/tree/main/assets/charts/idle-scenario/memory-idle-windows.png) · [Memory — Linux](https://github.com/YN211619/SIEM-Telemetry-Lab-Log-Collection-Performance-Resilience-Evaluation/tree/main/assets/charts/idle-scenario/memory-idle-linux.png)
 
 ### Scenario 2 — Full-load injection
 
-- [CPU — Windows](assets/charts/full_load-scenario/cpu-full_load-windows.png) · [CPU — Linux](assets/charts/full_load-scenario/cpu-full_load-linux.png)
-- [Memory — Windows](assets/charts/full_load-scenario/memory-full_load-windows.png) · [Memory — Linux](assets/charts/full_load-scenario/memory-full_load-linux.png)
+- [CPU — Windows](https://github.com/YN211619/SIEM-Telemetry-Lab-Log-Collection-Performance-Resilience-Evaluation/tree/main/assets/charts/full_load-scenario/cpu-full_load-windows.png) · [CPU — Linux](https://github.com/YN211619/SIEM-Telemetry-Lab-Log-Collection-Performance-Resilience-Evaluation/tree/main/assets/charts/full_load-scenario/cpu-full_load-linux.png)
+- [Memory — Windows](https://github.com/YN211619/SIEM-Telemetry-Lab-Log-Collection-Performance-Resilience-Evaluation/tree/main/assets/charts/full_load-scenario/memory-full_load-windows.png) · [Memory — Linux](https://github.com/YN211619/SIEM-Telemetry-Lab-Log-Collection-Performance-Resilience-Evaluation/tree/main/assets/charts/full_load-scenario/memory-full_load-linux.png)
 
 ### Scenario 3 — SIEM outage
 
-- [CPU — Windows](assets/charts/siem_outage-scenario/cpu-siem_outage-windows.png) · [CPU — Linux](assets/charts/siem_outage-scenario/cpu-siem_outage-linux.png)
-- [Memory — Windows](assets/charts/siem_outage-scenario/memory-siem_outage-windows.png) · [Memory — Linux](assets/charts/siem_outage-scenario/memory-siem_outage-linux.png)
+- [CPU — Windows](https://github.com/YN211619/SIEM-Telemetry-Lab-Log-Collection-Performance-Resilience-Evaluation/tree/main/assets/charts/siem_outage-scenario/cpu-siem_outage-windows.png) · [CPU — Linux](https://github.com/YN211619/SIEM-Telemetry-Lab-Log-Collection-Performance-Resilience-Evaluation/tree/main/assets/charts/siem_outage-scenario/cpu-siem_outage-linux.png)
+- [Memory — Windows](https://github.com/YN211619/SIEM-Telemetry-Lab-Log-Collection-Performance-Resilience-Evaluation/tree/main/assets/charts/siem_outage-scenario/memory-siem_outage-windows.png) · [Memory — Linux](https://github.com/YN211619/SIEM-Telemetry-Lab-Log-Collection-Performance-Resilience-Evaluation/tree/main/assets/charts/siem_outage-scenario/memory-siem_outage-linux.png)
 
 Each chart is also available as SVG for scalable rendering. `resource-metrics.csv` contains the source-derived aggregate values and notes used to draw the figures.
 
