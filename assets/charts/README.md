@@ -13,9 +13,9 @@ This directory contains charts redrawn from the quantitative evaluation in the B
 ## Charts
 
 ### Scenario 1 — Idle baseline
-[assets/charts/idle-scenario/](https://github.com/YN211619/SIEM-Telemetry-Lab-Log-Collection-Performance-Resilience-Evaluation/tree/main/assets/charts/idle-scenario)
+[idle-scenario](https://github.com/YN211619/SIEM-Telemetry-Lab-Log-Collection-Performance-Resilience-Evaluation/tree/main/assets/charts/idle-scenario)
 
-- [[CPU — Windows](assets/charts/idle-scenario/cpu-idle-windows.png)](https://github.com/YN211619/SIEM-Telemetry-Lab-Log-Collection-Performance-Resilience-Evaluation/blob/main/assets/charts/idle-scenario/cpu-idle-windows.png) · [CPU — Linux](assets/charts/idle-scenario/cpu-idle-linux.png)
+- [CPU — Windows](https://github.com/YN211619/SIEM-Telemetry-Lab-Log-Collection-Performance-Resilience-Evaluation/tree/main/assets/charts/idle-scenario/cpu-idle-windows.png) · [CPU — Linux](assets/charts/idle-scenario/cpu-idle-linux.png)
 - [Memory — Windows](assets/charts/idle-scenario/memory-idle-windows.png) · [Memory — Linux](assets/charts/idle-scenario/memory-idle-linux.png)
 
 ### Scenario 2 — Full-load injection
