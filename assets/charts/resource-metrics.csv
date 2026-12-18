@@ -1,0 +1,13 @@
+scenario,scenario_label,platform,system,cpu_avg_pct,cpu_peak_pct,ram_avg_mb,ram_avg_label,ram_max_mb,ram_metric,notes
+idle,Scenario 1 — Idle baseline,Windows 11 Pro ARM64,Splunk Universal Forwarder,3.22,17.5,191.5,191.50,200.5,PrivateBytes,10-minute idle baseline.
+idle,Scenario 1 — Idle baseline,Windows 11 Pro ARM64,NXLog Community Edition,0.85,8.5,18.14,18.14,18.2,PrivateBytes,10-minute idle baseline.
+idle,Scenario 1 — Idle baseline,Ubuntu 24.04 LTS ARM64,rsyslog,0.0,,4.77,4.77,4.97,RSS,10-minute idle baseline; CPU peak not stated.
+idle,Scenario 1 — Idle baseline,Ubuntu 24.04 LTS ARM64,journald via Splunk Universal Forwarder,0.4,,,<0.01,,RSS,Measured process is splunkd reading journald; RAM reported as below 0.01 MB.
+full_load,Scenario 2 — Full-load injection,Windows 11 Pro ARM64,Splunk Universal Forwarder,2.31,14.0,188.33,188.33,,PrivateBytes,10-minute full-load injection; memory described as constant at 188.33 MB.
+full_load,Scenario 2 — Full-load injection,Windows 11 Pro ARM64,NXLog Community Edition,0.74,6.0,20.24,20.24,20.46,PrivateBytes,10-minute full-load injection.
+full_load,Scenario 2 — Full-load injection,Ubuntu 24.04 LTS ARM64,rsyslog,0.07,0.1,69.58,69.58,71.48,RSS,10-minute full-load injection.
+full_load,Scenario 2 — Full-load injection,Ubuntu 24.04 LTS ARM64,journald via Splunk Universal Forwarder,0.12,0.2,35.9,35.90,37.05,RSS,10-minute full-load injection; measured process is splunkd reading journald.
+siem_outage,Scenario 3 — SIEM outage,Windows 11 Pro ARM64,Splunk Universal Forwarder,1.55,,198.59,198.59,202.72,PrivateBytes,5-minute network outage average; 14.50% CPU peak was reported in the separate 2-minute post-restoration flush phase.
+siem_outage,Scenario 3 — SIEM outage,Windows 11 Pro ARM64,NXLog Community Edition,0.5,6.0,20.84,20.84,21.52,PrivateBytes,5-minute network outage; followed by a 2-minute flush observation.
+siem_outage,Scenario 3 — SIEM outage,Ubuntu 24.04 LTS ARM64,rsyslog,0.2,,23.84,23.84,32.77,RSS,5-minute network outage; CPU peak not stated.
+siem_outage,Scenario 3 — SIEM outage,Ubuntu 24.04 LTS ARM64,journald via Splunk Universal Forwarder,1.84,,196.67,196.67,203.09,RSS,5-minute network outage; measured process is splunkd reading journald.
