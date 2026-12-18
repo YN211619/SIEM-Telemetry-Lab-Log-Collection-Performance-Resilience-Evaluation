@@ -14,18 +14,18 @@ This directory contains charts redrawn from the quantitative evaluation in the B
 
 ### Scenario 1 — Idle baseline
 
-- [CPU — Windows]([cpu-idle-windows.png](assets/charts/idle-scenario/cpu-idle-windows.png)) · [CPU — Linux](cpu-idle-linux.png)
-- [Memory — Windows](memory-idle-windows.png) · [Memory — Linux](memory-idle-linux.png)
+- [CPU — Windows](assets/charts/idle-scenario/cpu-idle-windows.png) · [CPU — Linux](assets/charts/idle-scenario/cpu-idle-linux.png)
+- [Memory — Windows](assets/charts/idle-scenario/memory-idle-windows.png) · [Memory — Linux](assets/charts/idle-scenario/memory-idle-linux.png)
 
 ### Scenario 2 — Full-load injection
 
-- [CPU — Windows](cpu-full_load-windows.png) · [CPU — Linux](cpu-full_load-linux.png)
-- [Memory — Windows](memory-full_load-windows.png) · [Memory — Linux](memory-full_load-linux.png)
+- [CPU — Windows](assets/charts/full_load-scenario/cpu-full_load-windows.png) · [CPU — Linux](assets/charts/full_load-scenario/cpu-full_load-linux.png)
+- [Memory — Windows](assets/charts/full_load-scenario/memory-full_load-windows.png) · [Memory — Linux](assets/charts/full_load-scenario/memory-full_load-linux.png)
 
 ### Scenario 3 — SIEM outage
 
-- [CPU — Windows](cpu-siem_outage-windows.png) · [CPU — Linux](cpu-siem_outage-linux.png)
-- [Memory — Windows](memory-siem_outage-windows.png) · [Memory — Linux](memory-siem_outage-linux.png)
+- [CPU — Windows](assets/charts/siem_outage-scenario/cpu-siem_outage-windows.png) · [CPU — Linux](assets/charts/siem_outage-scenario/cpu-siem_outage-linux.png)
+- [Memory — Windows](assets/charts/siem_outage-scenario/memory-siem_outage-windows.png) · [Memory — Linux](assets/charts/siem_outage-scenario/memory-siem_outage-linux.png)
 
 Each chart is also available as SVG for scalable rendering. `resource-metrics.csv` contains the source-derived aggregate values and notes used to draw the figures.
 
