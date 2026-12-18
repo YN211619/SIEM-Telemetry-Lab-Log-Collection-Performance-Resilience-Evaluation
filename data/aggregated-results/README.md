@@ -47,20 +47,16 @@ The CSV contains the aggregated results of these repetitions.
 
 ## 5. CSV Column Definitions
 
-| Column | Meaning |
+| Column | Description |
 |---|---|
-| `scenario` | Scenario identifier. |
-| `collector` | Evaluated collector or collection configuration. |
-| `platform` | Operating system and architecture. |
-| `cpu_mean_percent` | Average CPU utilisation reported for the scenario. |
-| `cpu_peak_percent` | CPU peak explicitly reported for that scenario; blank when not stated. |
-| `cpu_flush_peak_percent` | CPU peak explicitly reported during the post-restoration flush phase; kept separate from the outage period. |
-| `memory_mean_mb` | Average process memory reported in MB. The literal `<0.01` is retained where the thesis reports a value below that threshold. |
-| `memory_max_mb` | Maximum memory explicitly reported; blank when no maximum is stated. |
-| `memory_metric` | `PrivateBytes` on Windows or RSS on Linux. |
-| `measurement_runs` | Number of independent runs stated for the evaluation. |
-| `measurement_duration` | Duration of the measurement phase represented by the row. |
-| `notes` | Important scope qualifications about the reported value. |
+| `scenario` | Identifier of the test scenario. |
+| `collector` | Name of the evaluated log collector or collection configuration. |
+| `platform` | Operating system and architecture used for the test. |
+| `cpu_mean_percent` | Mean CPU utilisation in percent. |
+| `cpu_stddev_percent` | Standard deviation of CPU utilisation in percentage points, where present. |
+| `memory_mean_mb` | Mean memory consumption in MB. The literal `<0.01` is retained as stored in the CSV. |
+| `memory_stddev_mb` | Standard deviation of memory consumption in MB, where present. |
+| `measurement_runs` | Number of measurement runs represented by the aggregate. |
 
 An empty standard-deviation field means that the value was not reported in the corresponding detailed results. It must not be interpreted as zero.
 
