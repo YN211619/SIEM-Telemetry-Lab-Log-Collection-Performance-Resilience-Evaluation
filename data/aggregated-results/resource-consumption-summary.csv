@@ -1,0 +1,13 @@
+scenario,collector,platform,cpu_mean_percent,cpu_peak_percent,cpu_flush_peak_percent,memory_mean_mb,memory_max_mb,memory_metric,measurement_runs,measurement_duration,notes
+idle_baseline,Splunk Universal Forwarder,Windows 11 Pro ARM64,3.22,17.50,,191.50,200.50,PrivateBytes,5,10 min,Detailed result in thesis section 5.4.2.1.
+idle_baseline,NXLog Community Edition,Windows 11 Pro ARM64,0.85,8.50,,18.14,18.20,PrivateBytes,5,10 min,Detailed result in thesis section 5.4.2.1.
+idle_baseline,rsyslog,Ubuntu 24.04 LTS ARM64,0.00,,,4.77,4.97,RSS,5,10 min,CPU peak not stated in the detailed result.
+idle_baseline,systemd-journald via Splunk UF,Ubuntu 24.04 LTS ARM64,0.40,,,<0.01,,RSS,5,10 min,The measured process is splunkd reading journald; memory is reported as below 0.01 MB. No maximum is stated.
+full_load,Splunk Universal Forwarder,Windows 11 Pro ARM64,2.31,14.00,,188.33,,PrivateBytes,5,10 min,Memory is described as constant at 188.33 MB; no separate maximum is stated.
+full_load,NXLog Community Edition,Windows 11 Pro ARM64,0.74,6.00,,20.24,20.46,PrivateBytes,5,10 min,Detailed result in thesis section 5.4.2.2.
+full_load,rsyslog,Ubuntu 24.04 LTS ARM64,0.07,0.10,,69.58,71.48,RSS,5,10 min,Detailed result in thesis section 5.4.2.2.
+full_load,systemd-journald via Splunk UF,Ubuntu 24.04 LTS ARM64,0.12,0.20,,35.90,37.05,RSS,5,10 min,The measured process is splunkd reading journald.
+siem_outage,Splunk Universal Forwarder,Windows 11 Pro ARM64,1.55,,14.50,198.59,202.72,PrivateBytes,5,5 min outage + 2 min recovery observation,"CPU peak of 14.50% was reported during the separate post-restoration flush phase, not during the five-minute outage."
+siem_outage,NXLog Community Edition,Windows 11 Pro ARM64,0.50,6.00,,20.84,21.52,PrivateBytes,5,5 min outage + 2 min recovery observation,Detailed result in thesis section 5.4.2.3.
+siem_outage,rsyslog,Ubuntu 24.04 LTS ARM64,0.20,,,23.84,32.77,RSS,5,5 min outage + 2 min recovery observation,CPU peak is not stated in the detailed result.
+siem_outage,systemd-journald via Splunk UF,Ubuntu 24.04 LTS ARM64,1.84,,,196.67,203.09,RSS,5,5 min outage + 2 min recovery observation,The measured process is splunkd reading journald; CPU peak is not stated.
