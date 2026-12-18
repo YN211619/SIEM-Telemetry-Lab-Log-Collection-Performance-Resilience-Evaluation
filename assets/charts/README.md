@@ -12,7 +12,7 @@ This directory contains charts redrawn from the quantitative evaluation in the B
 
 ## Charts
 
-### Scenario 1 — Idle baseline
+### [Scenario 1 — Idle baseline](assets/charts/idle-scenario/)
 
 - [CPU — Windows](assets/charts/idle-scenario/cpu-idle-windows.png) · [CPU — Linux](assets/charts/idle-scenario/cpu-idle-linux.png)
 - [Memory — Windows](assets/charts/idle-scenario/memory-idle-windows.png) · [Memory — Linux](assets/charts/idle-scenario/memory-idle-linux.png)
