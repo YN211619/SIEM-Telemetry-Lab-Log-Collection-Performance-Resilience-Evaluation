@@ -154,8 +154,8 @@ The scripts continue running until they are manually interrupted.
 
 Each script has a separate flowchart explaining its control flow and measurement operations.
 
-- [Windows monitoring algorithm](windows/algorithm.md)
-- [Linux monitoring algorithm](linux/algorithm.md)
+- [Windows monitoring algorithm](https://github.com/YN211619/SIEM-Telemetry-Lab-Log-Collection-Performance-Resilience-Evaluation/tree/main/scripts/monitoring/windows)
+- [Linux monitoring algorithm](https://github.com/YN211619/SIEM-Telemetry-Lab-Log-Collection-Performance-Resilience-Evaluation/tree/main/scripts/monitoring/linux)
 
 These flowcharts describe the reconstructed implementations and the measurement logic documented in the thesis.
 
